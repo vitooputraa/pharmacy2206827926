@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/navbar :: header('Patient Information')}"></head>
+
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container py-5">
+        <h2 class="fw-bold text-center mb-4">Patient Information</h2>
+
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card card-apap p-4 p-md-5">
+                    <div class="row mb-3">
+                        <div class="col-5 text-muted fw-semibold">NIK</div>
+                        <div class="col-7 fw-semibold" th:text="': ' + ${patient.nik}">: 3275938472948127</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-5 text-muted fw-semibold">Name</div>
+                        <div class="col-7" th:text="': ' + ${patient.name}">: Upin</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-5 text-muted fw-semibold">Gender</div>
+                        <div class="col-7" th:text="': ' + (${patient.gender} ? 'Female' : 'Male')">: Male</div>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-5 text-muted fw-semibold">Date of Birth</div>
+                        <div class="col-7">
+                            <div th:text="': ' + ${@formatHelper.formatDate(patient.birthDate)}">: January 15, 2021
+                            </div>
+                            <div class="text-muted small ps-2" th:text="${@formatHelper.formatAge(patient.birthDate)}">
+                                (3 years, 8 months, 12 days)</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-2">
+                        <a th:href="@{/prescription/add/{patientId}(patientId=${patient.id})}"
+                            class="btn btn-primary px-4">Continue</a>
+                        <a th:href="@{/prescription}" class="btn btn-danger px-4">Cancel</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/navbar :: scripts}"></div>
+</body>
+
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/navbar :: header('Update Medicine')}"></head>
+
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container py-5">
+        <h2 class="fw-bold text-center mb-4">Update Medicine</h2>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card card-apap p-4 p-md-5">
+                    <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <span th:text="${errorMessage}">Error</span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+
+                    <form th:action="@{/medicine/update}" th:object="${medicineDTO}" method="post">
+                        <input type="hidden" th:field="*{id}">
+                        <input type="hidden" th:field="*{createdBy}">
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Medicine ID</label>
+                                <input type="text" th:value="*{id}" class="form-control bg-light" disabled>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Created By</label>
+                                <input type="text" th:value="*{createdBy}" class="form-control bg-light" disabled>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="name" class="form-label fw-semibold">Medicine Name</label>
+                                <input type="text" id="name" th:field="*{name}" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="price" class="form-label fw-semibold">Price</label>
+                                <input type="number" id="price" th:field="*{price}" class="form-control" min="1000"
+                                    required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="description" class="form-label fw-semibold">Description</label>
+                                <textarea id="description" th:field="*{description}" class="form-control"
+                                    rows="4"></textarea>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="updatedBy" class="form-label fw-semibold">Updated By</label>
+                                <select id="updatedBy" th:field="*{updatedBy}" class="form-select" required>
+                                    <option value="">-- Choose Pharmacist --</option>
+                                    <option th:each="ph : ${pharmacists}" th:value="${ph.name}" th:text="${ph.name}">
+                                        Pharmacist</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary px-4">Submit</button>
+                            <a th:href="@{/medicine/{id}(id=*{id})}" class="btn btn-danger px-4">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/navbar :: scripts}"></div>
+</body>
+
+</html>

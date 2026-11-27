@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/navbar :: header('Restock Medicines')}"></head>
+
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container py-5">
+        <h2 class="fw-bold text-center mb-4">Restock Medicines</h2>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="card card-apap p-4 p-md-5">
+                    <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <span th:text="${errorMessage}">Error</span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+
+                    <form th:action="@{/medicine/restock}" th:object="${restockForm}" method="post">
+                        <div class="d-flex justify-content-end gap-2 pb-3 mb-3 border-bottom">
+                            <button type="submit" name="addRow" class="btn btn-primary fw-semibold">Add Row</button>
+                            <a th:href="@{/medicine}" class="btn btn-danger fw-semibold">Cancel All</a>
+                        </div>
+
+                        <div th:if="${#lists.isEmpty(restockForm.items)}" class="text-center text-muted py-4">
+                            Belum ada baris obat. Klik <strong>Add Row</strong> untuk menambahkan obat yang akan
+                            di-restock.
+                        </div>
+
+                        <div th:if="${!#lists.isEmpty(restockForm.items)}">
+                            <div class="row fw-semibold mb-2">
+                                <div class="col-md-6">Medicine</div>
+                                <div class="col-md-5">Stock Amount</div>
+                                <div class="col-md-1"></div>
+                            </div>
+
+                            <div class="row g-2 align-items-center mb-3" th:each="item, stat : *{items}">
+                                <div class="col-md-6">
+                                    <select th:field="*{items[__${stat.index}__].medicineId}" class="form-select">
+                                        <option value="">Choose Medicine</option>
+                                        <option th:each="med : ${medicines}" th:value="${med.id}"
+                                            th:text="${med.id + ' - ' + med.name}">MED001 - Paracetamol</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-5">
+                                    <input type="number" th:field="*{items[__${stat.index}__].stockAmount}"
+                                        class="form-control" placeholder="0">
+                                </div>
+                                <div class="col-md-1 text-end">
+                                    <button type="submit" name="removeRow" th:value="${stat.index}"
+                                        class="btn btn-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary px-4">Submit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/navbar :: scripts}"></div>
+</body>
+
+</html>

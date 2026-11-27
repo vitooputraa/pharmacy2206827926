@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/navbar :: header('Notification')}"></head>
+
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-7">
+                <div class="card card-apap p-5 text-center">
+                    <div class="mb-3">
+                        <i th:if="${isError == null or !isError}" class="bi bi-check-circle-fill text-success"
+                            style="font-size: 3.5rem;"></i>
+                        <i th:if="${isError != null and isError}" class="bi bi-exclamation-triangle-fill text-danger"
+                            style="font-size: 3.5rem;"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3" th:text="${message}">Berhasil memproses permintaan.</h4>
+                    <div class="mt-3">
+                        <a th:href="@{${backUrl != null ? backUrl : '/'}}" class="btn btn-primary px-4">Kembali</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/navbar :: scripts}"></div>
+</body>
+
+</html>

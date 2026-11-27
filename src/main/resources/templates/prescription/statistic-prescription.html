@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/navbar :: header('Medication Usage Statistic')}"></head>
+
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container py-5">
+        <h2 class="fw-bold text-center mb-4">Medication Usage Statistic</h2>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card card-apap p-4 p-md-5">
+                    <div class="row g-3 align-items-end justify-content-center mb-4">
+                        <div class="col-md-4">
+                            <label for="monthSelect" class="form-label fw-semibold">Month</label>
+                            <select id="monthSelect" class="form-select">
+                                <option value="1" th:selected="${currentMonth == 1}">January</option>
+                                <option value="2" th:selected="${currentMonth == 2}">February</option>
+                                <option value="3" th:selected="${currentMonth == 3}">March</option>
+                                <option value="4" th:selected="${currentMonth == 4}">April</option>
+                                <option value="5" th:selected="${currentMonth == 5}">May</option>
+                                <option value="6" th:selected="${currentMonth == 6}">June</option>
+                                <option value="7" th:selected="${currentMonth == 7}">July</option>
+                                <option value="8" th:selected="${currentMonth == 8}">August</option>
+                                <option value="9" th:selected="${currentMonth == 9}">September</option>
+                                <option value="10" th:selected="${currentMonth == 10}">October</option>
+                                <option value="11" th:selected="${currentMonth == 11}">November</option>
+                                <option value="12" th:selected="${currentMonth == 12}">December</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="yearInput" class="form-label fw-semibold">Year</label>
+                            <input type="number" id="yearInput" class="form-control" th:value="${currentYear}"
+                                min="2000" max="2100">
+                        </div>
+                        <div class="col-md-3">
+                            <button type="button" id="showStatBtn" class="btn btn-primary w-100 fw-semibold">Show
+                                Statistic</button>
+                        </div>
+                    </div>
+
+                    <div style="position: relative; height: 380px;">
+                        <canvas id="medicationChart"></canvas>
+                    </div>
+
+                    <div class="mt-4">
+                        <a th:href="@{/prescription}" class="btn btn-secondary px-4">Kembali</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/navbar :: scripts}"></div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            let chartInstance = null;
+
+            function loadStatistic() {
+                const month = $('#monthSelect').val();
+                const year = $('#yearInput').val();
+
+                $.getJSON('/api/prescription/statistic', { month: month, year: year })
+                    .done(function (res) {
+                        const ctx = document.getElementById('medicationChart').getContext('2d');
+                        if (chartInstance) {
+                            chartInstance.destroy();
+                        }
+
+                        chartInstance = new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: res.labels,
+                                datasets: [{
+                                    label: 'Most Medicine Usage Quantity',
+                                    data: res.data,
+                                    backgroundColor: '#674ea7',
+                                    borderRadius: 4
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        ticks: {
+                                            stepSize: 10,
+                                            precision: 0
+                                        }
+                                    }
+                                }
+                            }
+                        });
+                    });
+            }
+
+            loadStatistic();
+
+            $('#showStatBtn').on('click', function () {
+                loadStatistic();
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/navbar :: header('Medicines')}"></head>
+
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container py-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 mb-4 border-bottom">
+            <h2 class="fw-bold mb-0">Medicines</h2>
+            <div class="d-flex gap-2">
+                <a th:href="@{/medicine/restock}" class="btn btn-secondary fw-semibold">Restock Medicines</a>
+                <a th:href="@{/medicine/add}" class="btn btn-primary fw-semibold">Add Medicine</a>
+            </div>
+        </div>
+
+        <div class="card card-apap p-4">
+            <div class="table-responsive">
+                <table id="medicineTable" class="table table-hover align-middle table-apap w-100">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="med, iterStat : ${medicines}">
+                            <td th:text="${iterStat.count}">1</td>
+                            <td class="fw-semibold" th:text="${med.id}">MED001</td>
+                            <td th:text="${med.name}">Paracetamol</td>
+                            <td th:text="${@formatHelper.formatRupiah(med.price)}">Rp 29,000.00</td>
+                            <td th:text="${med.stock}">50</td>
+                            <td class="text-center">
+                                <a th:href="@{/medicine/{id}(id=${med.id})}"
+                                    class="btn btn-primary btn-sm px-3">Detail</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/navbar :: scripts}"></div>
+    <script>
+        $(document).ready(function () {
+            $('#medicineTable').DataTable({
+                order: []
+            });
+        });
+    </script>
+</body>
+
+</html>

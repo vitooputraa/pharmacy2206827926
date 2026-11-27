@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/navbar :: header('Prescription')}"></head>
+
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container py-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 mb-4 border-bottom">
+            <h2 class="fw-bold mb-0">Prescription</h2>
+            <div class="d-flex gap-2">
+                <a th:href="@{/prescription/statistic}" class="btn btn-secondary fw-semibold">View Statistic</a>
+                <a th:href="@{/prescription/add/find-patient}" class="btn btn-primary fw-semibold">Add Prescription</a>
+            </div>
+        </div>
+
+        <form th:action="@{/prescription}" method="get" class="row g-2 align-items-center mb-4">
+            <div class="col-auto">
+                <label for="status" class="col-form-label fw-semibold">Status</label>
+            </div>
+            <div class="col-auto">
+                <select id="status" name="status" class="form-select">
+                    <option value="" th:selected="${selectedStatus == null}">All</option>
+                    <option value="0" th:selected="${selectedStatus == 0}">Created</option>
+                    <option value="1" th:selected="${selectedStatus == 1}">Waiting for stock</option>
+                    <option value="2" th:selected="${selectedStatus == 2}">Done</option>
+                    <option value="3" th:selected="${selectedStatus == 3}">Cancelled</option>
+                </select>
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-primary fw-semibold px-3">Apply</button>
+            </div>
+        </form>
+
+        <div class="card card-apap p-4">
+            <div class="table-responsive">
+                <table id="prescriptionTable" class="table table-hover align-middle table-apap w-100">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>ID</th>
+                            <th>Created At</th>
+                            <th>Patient</th>
+                            <th>Total Price</th>
+                            <th>Status</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="presc, iterStat : ${prescriptions}">
+                            <td th:text="${iterStat.count}">1</td>
+                            <td class="fw-semibold" th:text="${presc.id}">RES14THU12:57:01</td>
+                            <td
+                                th:text="${presc.createdDate != null ? @formatHelper.formatDate(presc.createdDate.toLocalDate()) : '-'}">
+                                August 21, 2023</td>
+                            <td th:text="${presc.patient.name}">Budi</td>
+                            <td th:text="${@formatHelper.formatRupiah(presc.totalPrice)}">Rp 150,000.00</td>
+                            <td>
+                                <span th:if="${presc.status == 0}" class="badge bg-primary">Created</span>
+                                <span th:if="${presc.status == 1}" class="badge bg-warning text-dark">Waiting for
+                                    stock</span>
+                                <span th:if="${presc.status == 2}" class="badge bg-success">Done</span>
+                                <span th:if="${presc.status == 3}" class="badge bg-danger">Cancelled</span>
+                            </td>
+                            <td class="text-center">
+                                <a th:href="@{/prescription/{id}(id=${presc.id})}"
+                                    class="btn btn-primary btn-sm px-3">Detail</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/navbar :: scripts}"></div>
+    <script>
+        $(document).ready(function () {
+            $('#prescriptionTable').DataTable({
+                order: []
+            });
+        });
+    </script>
+</body>
+
+</html>

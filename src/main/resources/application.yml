@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: pharmacy2206827926
+  datasource:
+    # Development Lokal
+    url: jdbc:postgresql://localhost:5432/pharmacy2206827926
+    username: postgres
+    password: Nowyouseeme2_
+    # Build Final (aktifkan saat membuat Pharmacy2206827926.jar)
+    # url: jdbc:postgresql://localhost:15001/pharmacy2206827926
+    # username: postgres
+    # password: secret99
+    properties:
+      hibernate:
+        jdbc:
+          lob:
+            non_contextual_creation: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true

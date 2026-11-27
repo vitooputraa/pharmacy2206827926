@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/navbar :: header('Medicine Detail')}"></head>
+
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                    <span th:text="${errorMessage}">Error</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+
+                <div class="card card-apap overflow-hidden">
+                    <div class="card-header py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-2 text-white"
+                        style="background-color: #674ea7;">
+                        <h5 class="fw-bold mb-0">Medicine Detail</h5>
+                        <div class="d-flex gap-2">
+                            <a th:href="@{/medicine/{id}/update-stock(id=${medicine.id})}"
+                                class="btn btn-outline-light btn-sm fw-semibold">Add Stock</a>
+                            <a th:href="@{/medicine/{id}/update(id=${medicine.id})}"
+                                class="btn btn-warning btn-sm fw-semibold text-dark">Edit Data</a>
+                            <button type="button" class="btn btn-danger btn-sm fw-semibold" data-bs-toggle="modal"
+                                data-bs-target="#deleteModal">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-body p-4 p-md-5">
+                        <div class="row mb-3">
+                            <div class="col-sm-4 text-muted fw-semibold">Medicine ID</div>
+                            <div class="col-sm-8 fw-semibold" th:text="': ' + ${medicine.id}">: MED001</div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-sm-4 text-muted fw-semibold">Medicine Name</div>
+                            <div class="col-sm-8" th:text="': ' + ${medicine.name}">: Paracetamol</div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-sm-4 text-muted fw-semibold">Price</div>
+                            <div class="col-sm-8" th:text="': ' + ${@formatHelper.formatRupiah(medicine.price)}">: Rp
+                                29,000.00</div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-sm-4 text-muted fw-semibold">Stock</div>
+                            <div class="col-sm-8" th:text="': ' + ${medicine.stock}">: 50</div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-sm-4 text-muted fw-semibold">Entered at</div>
+                            <div class="col-sm-8"
+                                th:text="': ' + ${@formatHelper.formatDateTime(medicine.createdDate)}">: September 29,
+                                2024 | 10:10:15</div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-sm-4 text-muted fw-semibold">Updated at</div>
+                            <div class="col-sm-8"
+                                th:text="': ' + ${@formatHelper.formatDateTime(medicine.updatedDate)}">: September 29,
+                                2024 | 10:10:15</div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-sm-4 text-muted fw-semibold">Created by</div>
+                            <div class="col-sm-8" th:text="': ' + ${medicine.createdBy}">: Kurnia</div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-sm-4 text-muted fw-semibold">Updated by</div>
+                            <div class="col-sm-8" th:text="': ' + ${medicine.updatedBy}">: Kurnia</div>
+                        </div>
+                        <div class="row mb-4">
+                            <div class="col-sm-4 text-muted fw-semibold">Description</div>
+                            <div class="col-sm-8"
+                                th:text="': ' + (${medicine.description != null and !medicine.description.isEmpty()} ? ${medicine.description} : '-')">
+                                : Description</div>
+                        </div>
+
+                        <a th:href="@{/medicine}" class="btn btn-secondary px-4">Kembali</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Soft Delete -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow p-3 text-center">
+                <div class="modal-body py-4">
+                    <h5 class="fw-bold mb-4">Are you sure you want to delete this medication?</h5>
+                    <div class="d-flex justify-content-center gap-2">
+                        <a th:href="@{/medicine/{id}/delete(id=${medicine.id})}" class="btn btn-primary px-4">Yes</a>
+                        <button type="button" class="btn btn-danger px-4" data-bs-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/navbar :: scripts}"></div>
+</body>
+
+</html>
